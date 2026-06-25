@@ -32,7 +32,10 @@ const img = (id: string, w = 800) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`
 
 export const images = {
-  hero: img('photo-1610847499832-918a1c3c6811', 1400),
+  // Local, royalty-free hero image (Wikimedia Commons, public domain): an
+  // arrangement of turmeric, ginger and other traditional herbal wellness
+  // ingredients. Replace with the client's own hero photo when available.
+  hero: '/images/hero-ayurveda.jpg',
   aboutStory: img('photo-1556760544-74068565f05c', 1000),
   categoryImmunity: img('photo-1607301406259-dfb186e15de8'),
   categoryDigestion: img('photo-1564890369478-c89ca6d9cde9'),

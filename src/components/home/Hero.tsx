@@ -80,7 +80,7 @@ export function Hero() {
             />
             <ImageWithFallback
               src={images.hero}
-              alt="Assortment of Ayurvedic herbs, oils and natural wellness products"
+              alt="Premium Ayurvedic herbal products arranged with natural herbs, turmeric, tulsi leaves, and traditional wellness ingredients."
               aspect="aspect-[4/5]"
               priority
               wrapperClassName="rounded-5xl shadow-lift ring-1 ring-black/5"
