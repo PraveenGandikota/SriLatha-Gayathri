@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#274c31"/>
+  <!-- Leaf emblem -->
+  <path d="M32 12c10 6 16 14 16 24 0 9-7 16-16 16S16 45 16 36c0-10 6-18 16-24z" fill="#8fb797"/>
+  <path d="M32 14v36" stroke="#274c31" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M32 24c-4 2-7 5-8 9M32 32c4 2 7 5 8 9M32 22c4 1 6 3 7 6M32 34c-4 1-6 3-7 6" stroke="#274c31" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <circle cx="46" cy="20" r="4" fill="#e5a531"/>
+</svg>

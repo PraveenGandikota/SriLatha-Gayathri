@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Static sitemap. Update the domain to match production, and add new
+  /products/<slug> and /health-tips/<slug> entries when content changes.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://srilathagayathriayurvedic.in/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://srilathagayathriayurvedic.in/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://srilathagayathriayurvedic.in/products</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://srilathagayathriayurvedic.in/health-tips</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://srilathagayathriayurvedic.in/testimonials</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://srilathagayathriayurvedic.in/contact</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+
+  <!-- Products -->
+  <url><loc>https://srilathagayathriayurvedic.in/products/ashwagandha-wellness-capsules</loc><priority>0.6</priority></url>
+  <url><loc>https://srilathagayathriayurvedic.in/products/triphala-churna</loc><priority>0.6</priority></url>
+  <url><loc>https://srilathagayathriayurvedic.in/products/herbal-immunity-syrup</loc><priority>0.6</priority></url>
+  <url><loc>https://srilathagayathriayurvedic.in/products/neem-and-tulsi-herbal-soap</loc><priority>0.6</priority></url>
+  <url><loc>https://srilathagayathriayurvedic.in/products/kumkumadi-facial-oil</loc><priority>0.6</priority></url>
+  <url><loc>https://srilathagayathriayurvedic.in/products/brahmi-herbal-hair-oil</loc><priority>0.6</priority></url>
+  <url><loc>https://srilathagayathriayurvedic.in/products/joint-comfort-massage-oil</loc><priority>0.6</priority></url>
+  <url><loc>https://srilathagayathriayurvedic.in/products/digestive-herbal-tea</loc><priority>0.6</priority></url>
+  <url><loc>https://srilathagayathriayurvedic.in/products/turmeric-curcumin-capsules</loc><priority>0.6</priority></url>
+  <url><loc>https://srilathagayathriayurvedic.in/products/aloe-vera-skin-gel</loc><priority>0.6</priority></url>
+
+  <!-- Articles -->
+  <url><loc>https://srilathagayathriayurvedic.in/health-tips/supporting-wellness-during-seasonal-changes</loc><priority>0.5</priority></url>
+  <url><loc>https://srilathagayathriayurvedic.in/health-tips/simple-ayurvedic-habits-for-digestion</loc><priority>0.5</priority></url>
+  <url><loc>https://srilathagayathriayurvedic.in/health-tips/traditional-herbs-for-skin-and-hair</loc><priority>0.5</priority></url>
+  <url><loc>https://srilathagayathriayurvedic.in/health-tips/creating-a-calming-evening-wellness-routine</loc><priority>0.5</priority></url>
+</urlset>
