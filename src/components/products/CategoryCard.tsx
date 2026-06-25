@@ -11,17 +11,17 @@ export function CategoryCard({ category }: { category: Category }) {
   return (
     <Link
       to={`/products?category=${category.slug}`}
-      className="card group relative flex flex-col overflow-hidden hover:-translate-y-1 hover:shadow-card"
+      className="card-interactive group relative flex h-full flex-col overflow-hidden"
     >
       <div className="relative">
         <ImageWithFallback
           src={category.image}
           alt={category.imageAlt}
           aspect="aspect-[5/4]"
-          className="transition-transform duration-500 group-hover:scale-105"
+          className="transition-transform duration-700 ease-smooth group-hover:scale-110"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-forest-950/70 via-forest-950/10 to-transparent" aria-hidden />
-        <span className="absolute left-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-cream/95 text-forest-700 shadow-soft">
+        <div className="absolute inset-0 bg-gradient-to-t from-forest-950/75 via-forest-950/15 to-transparent transition-opacity duration-300 group-hover:from-forest-950/85" aria-hidden />
+        <span className="absolute left-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-cream/95 text-forest-700 shadow-soft ring-1 ring-black/5 transition-transform duration-300 group-hover:scale-110">
           <Icon name={category.icon} className="h-5 w-5" />
         </span>
         <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-4">

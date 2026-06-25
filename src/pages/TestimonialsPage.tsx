@@ -4,6 +4,7 @@ import { PageTransition } from '@/components/common/PageTransition'
 import { PageHero } from '@/components/common/PageHero'
 import { CtaSection } from '@/components/common/CtaSection'
 import { DemoContentNotice } from '@/components/common/WellnessDisclaimer'
+import { Reveal } from '@/components/common/Reveal'
 import { TestimonialCard } from '@/components/testimonials/TestimonialCard'
 
 export function TestimonialsPage() {
@@ -37,8 +38,10 @@ export function TestimonialsPage() {
       <section className="container-site py-12 sm:py-16">
         <DemoContentNotice className="mb-8" />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {testimonials.map((t) => (
-            <TestimonialCard key={t.id} testimonial={t} />
+          {testimonials.map((t, i) => (
+            <Reveal key={t.id} delay={(i % 3) * 70}>
+              <TestimonialCard testimonial={t} />
+            </Reveal>
           ))}
         </div>
       </section>

@@ -18,11 +18,39 @@
   body {
     @apply bg-cream text-charcoal font-sans antialiased;
     text-rendering: optimizeLegibility;
+    font-feature-settings: 'kern', 'liga', 'calt';
   }
 
   h1, h2, h3, h4 {
     @apply font-serif text-forest-800;
     text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+
+  /* Warm brand selection colour */
+  ::selection {
+    background-color: rgba(214, 138, 31, 0.22);
+    color: #213d2a;
+  }
+
+  /* Refined scrollbar (supported browsers) */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #c8b896 transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: #d8cbb0;
+    border-radius: 9999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #c4b48f;
+    background-clip: content-box;
   }
 
   /* Visible, consistent keyboard focus across the site */
@@ -48,30 +76,44 @@
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
-  /* Primary call-to-action */
+  /* Consistent vertical rhythm for full-bleed sections */
+  .section-y {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  /* Buttons -------------------------------------------------------------- */
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold
-           transition-all duration-200 focus-visible:ring-2 focus-visible:ring-offset-2
-           disabled:cursor-not-allowed disabled:opacity-60;
+           tracking-tight transition-all duration-300 ease-smooth focus-visible:ring-2
+           focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-primary {
-    @apply btn bg-forest-700 text-cream shadow-soft hover:bg-forest-800 hover:shadow-lift active:scale-[0.98];
+    @apply btn bg-forest-700 text-cream shadow-soft hover:bg-forest-800 hover:shadow-lift
+           hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98];
   }
   .btn-accent {
-    @apply btn bg-turmeric-500 text-forest-950 shadow-soft hover:bg-turmeric-400 active:scale-[0.98];
+    @apply btn bg-turmeric-500 text-forest-950 shadow-soft hover:bg-turmeric-400
+           hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98];
   }
   .btn-whatsapp {
-    @apply btn bg-[#1faf54] text-white shadow-soft hover:bg-[#199a49] active:scale-[0.98];
+    @apply btn bg-[#1faf54] text-white shadow-soft hover:bg-[#199a49]
+           hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98];
   }
   .btn-outline {
-    @apply btn border border-forest-300 bg-transparent text-forest-800 hover:border-forest-600 hover:bg-forest-50;
+    @apply btn border border-forest-300/80 bg-white/40 text-forest-800 backdrop-blur-sm
+           hover:border-forest-600 hover:bg-forest-50;
   }
   .btn-ghost {
     @apply btn bg-cream/0 text-forest-700 hover:bg-forest-50;
   }
 
+  /* Cards ---------------------------------------------------------------- */
   .card {
-    @apply rounded-3xl border border-beige/70 bg-white shadow-soft transition-all duration-300;
+    @apply rounded-3xl border border-beige/70 bg-white shadow-soft transition-all duration-300 ease-smooth;
+  }
+  /* Interactive lift used by clickable cards */
+  .card-interactive {
+    @apply card hover:-translate-y-1.5 hover:border-sage-300/70 hover:shadow-card;
   }
 
   .chip {
@@ -79,27 +121,52 @@
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-turmeric-700;
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-eyebrow text-turmeric-700;
   }
 
-  /* Long-form article typography */
+  /* Animated underline for inline text links */
+  .link-underline {
+    @apply relative inline-flex w-fit items-center font-medium text-forest-700;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1.5px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-underline:hover {
+    background-size: 100% 1.5px;
+  }
+
+  /* Surface helpers */
+  .surface-grain {
+    @apply bg-grain bg-grain;
+  }
+
+  /* Long-form article typography ---------------------------------------- */
   .prose-article {
-    @apply text-charcoal-light leading-relaxed;
+    @apply text-[1.05rem] leading-[1.85] text-charcoal-light;
   }
   .prose-article h2 {
-    @apply mt-10 mb-3 text-2xl font-semibold text-forest-800;
+    @apply mt-12 mb-3 text-2xl font-semibold text-forest-800;
   }
   .prose-article h3 {
-    @apply mt-7 mb-2 text-xl font-semibold text-forest-700;
+    @apply mt-8 mb-2 text-xl font-semibold text-forest-700;
   }
   .prose-article p {
-    @apply mb-4;
+    @apply mb-5;
   }
   .prose-article ul {
-    @apply mb-5 ml-5 list-disc space-y-2 marker:text-sage-500;
+    @apply mb-6 ml-1 list-none space-y-2.5;
   }
-  .prose-article li {
-    @apply pl-1;
+  .prose-article ul > li {
+    @apply relative pl-6;
+  }
+  .prose-article ul > li::before {
+    content: '';
+    @apply absolute left-0 top-[0.7em] h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-turmeric-400;
+  }
+  .prose-article strong {
+    @apply font-semibold text-forest-800;
   }
 }
 
@@ -120,5 +187,29 @@
 
   .text-balance {
     text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Scroll-reveal: starts hidden, .is-visible (set by Reveal) animates in.
+     Reduced-motion users get an instant, fully-visible element. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
   }
 }

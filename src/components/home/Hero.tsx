@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Leaf, ShieldCheck, HeartHandshake } from 'lucide-react'
+import { ArrowRight, Leaf, ShieldCheck, HeartHandshake, Star } from 'lucide-react'
 import { siteData, images } from '@/data/siteData'
 import { ImageWithFallback } from '@/components/common/ImageWithFallback'
 import { WhatsAppButton } from '@/components/common/WhatsAppButton'
+import { LeafSprig } from '@/components/common/Botanical'
 import { generalWhatsAppUrl } from '@/utils/whatsapp'
 
 const TRUST = [
@@ -12,26 +13,34 @@ const TRUST = [
 ]
 
 export function Hero() {
-  const { business } = siteData
+  const { business, testimonials, products } = siteData
+  const avgRating = (
+    testimonials.reduce((s, t) => s + t.rating, 0) / Math.max(testimonials.length, 1)
+  ).toFixed(1)
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-forest-50 via-cream to-cream">
-      {/* Organic decorative shapes */}
-      <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-sage-200/40 blur-3xl" aria-hidden />
+    <section className="relative overflow-hidden bg-warm-wash">
+      {/* Faint botanical grain + organic blooms */}
+      <div className="pointer-events-none absolute inset-0 bg-grain bg-grain opacity-60" aria-hidden />
+      <div className="pointer-events-none absolute -left-24 top-8 h-72 w-72 rounded-full bg-sage-200/40 blur-3xl" aria-hidden />
       <div className="pointer-events-none absolute right-0 top-40 h-80 w-80 rounded-full bg-turmeric-100/40 blur-3xl" aria-hidden />
 
-      <div className="container-site relative grid items-center gap-10 py-14 lg:grid-cols-12 lg:gap-8 lg:py-20">
+      <div className="container-site relative grid items-center gap-12 py-14 sm:py-16 lg:grid-cols-12 lg:gap-8 lg:py-24">
         {/* Copy — asymmetric, editorial */}
         <div className="lg:col-span-6">
-          <span className="eyebrow mb-4">
-            <span className="h-px w-6 bg-turmeric-500" aria-hidden />
+          <span className="inline-flex items-center gap-2 rounded-full border border-sage-300/70 bg-white/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-eyebrow text-forest-700 shadow-soft backdrop-blur">
+            <LeafSprig className="h-3.5 w-10 text-sage-500" />
             {business.tagline}
           </span>
-          <h1 className="text-4xl font-semibold leading-[1.05] text-forest-900 sm:text-5xl xl:text-6xl">
+
+          <h1 className="mt-6 text-display font-semibold text-forest-900">
             Natural wellness,
-            <span className="block text-forest-600">rooted in Ayurveda.</span>
+            <span className="mt-1 block bg-gradient-to-r from-forest-600 to-sage-500 bg-clip-text text-transparent">
+              rooted in Ayurveda.
+            </span>
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-charcoal-muted">
+
+          <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-charcoal-light">
             {business.name} brings thoughtfully selected herbal and Ayurvedic products to{' '}
             {business.address.city} — with clear information and warm, personal guidance, so you can
             choose with confidence.
@@ -46,10 +55,10 @@ export function Hero() {
           </div>
 
           {/* Small trust indicators */}
-          <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-3">
+          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
             {TRUST.map((t) => (
               <li key={t.label} className="flex items-center gap-2 text-sm font-medium text-forest-700">
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-forest-100 text-forest-600">
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-forest-100 text-forest-600 ring-1 ring-inset ring-forest-200/60">
                   <t.icon className="h-4 w-4" aria-hidden strokeWidth={1.75} />
                 </span>
                 {t.label}
@@ -58,23 +67,40 @@ export function Hero() {
           </ul>
         </div>
 
-        {/* Image — soft framed, layered */}
+        {/* Image — layered, soft-framed editorial composition */}
         <div className="lg:col-span-6">
           <div className="relative mx-auto max-w-lg lg:ml-auto">
-            <div className="absolute -right-4 -top-4 hidden h-full w-full rounded-4xl border border-sage-300/60 sm:block" aria-hidden />
+            <div
+              className="absolute -right-3 -top-3 hidden h-full w-full rounded-5xl border border-sage-300/60 sm:block"
+              aria-hidden
+            />
+            <div
+              className="absolute -left-6 bottom-8 hidden h-24 w-24 rounded-full bg-turmeric-300/20 blur-xl lg:block"
+              aria-hidden
+            />
             <ImageWithFallback
               src={images.hero}
               alt="Assortment of Ayurvedic herbs, oils and natural wellness products"
               aspect="aspect-[4/5]"
               priority
-              wrapperClassName="rounded-4xl shadow-card ring-1 ring-black/5"
+              wrapperClassName="rounded-5xl shadow-lift ring-1 ring-black/5"
             />
-            {/* Floating accent card */}
-            <div className="absolute -bottom-5 -left-4 hidden rounded-2xl bg-cream/95 p-4 shadow-lift backdrop-blur sm:block">
-              <p className="font-serif text-2xl font-semibold text-forest-800">
-                {siteData.products.length}+
-              </p>
-              <p className="text-xs text-charcoal-muted">Curated wellness products</p>
+
+            {/* Floating rating pill (built from real demo testimonials) */}
+            <div className="absolute -left-4 top-8 hidden items-center gap-2.5 rounded-2xl bg-white/95 px-4 py-3 shadow-glow backdrop-blur sm:flex">
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-turmeric-50 text-turmeric-600">
+                <Star className="h-4 w-4 fill-turmeric-400 text-turmeric-400" aria-hidden />
+              </span>
+              <div className="leading-tight">
+                <p className="font-serif text-base font-semibold text-forest-800">{avgRating}/5</p>
+                <p className="text-[11px] text-charcoal-muted">Customer rating</p>
+              </div>
+            </div>
+
+            {/* Floating product-count card */}
+            <div className="absolute -bottom-5 -left-4 hidden rounded-2xl bg-forest-800 px-5 py-4 text-cream shadow-lift sm:block">
+              <p className="font-serif text-2xl font-semibold">{products.length}+</p>
+              <p className="text-xs text-sage-100">Curated wellness products</p>
             </div>
           </div>
         </div>

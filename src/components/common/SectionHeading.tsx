@@ -16,17 +16,23 @@ export function SectionHeading({
   as: Tag = 'h2',
   className = '',
 }: SectionHeadingProps) {
-  const alignment = align === 'center' ? 'items-center text-center mx-auto' : 'items-start text-left'
+  const center = align === 'center'
+  const alignment = center ? 'items-center text-center mx-auto' : 'items-start text-left'
   return (
-    <div className={`flex max-w-2xl flex-col gap-3 ${alignment} ${className}`}>
+    <div className={`flex max-w-2xl flex-col gap-3.5 ${alignment} ${className}`}>
       {eyebrow && (
         <span className="eyebrow">
           <span className="h-px w-6 bg-turmeric-500" aria-hidden />
           {eyebrow}
+          {center && <span className="h-px w-6 bg-turmeric-500" aria-hidden />}
         </span>
       )}
-      <Tag className="text-3xl font-semibold leading-tight sm:text-4xl">{title}</Tag>
-      {description && <p className="text-base leading-relaxed text-charcoal-muted">{description}</p>}
+      <Tag className="text-display-sm font-semibold text-forest-900">{title}</Tag>
+      {description && (
+        <p className="text-pretty text-base leading-relaxed text-charcoal-muted sm:text-[1.05rem]">
+          {description}
+        </p>
+      )}
     </div>
   )
 }

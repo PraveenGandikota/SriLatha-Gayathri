@@ -80,8 +80,11 @@ export function AboutPage() {
         />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {companyValues.map((v) => (
-            <div key={v.title} className="card p-6 text-center">
-              <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-sage-50 text-sage-600">
+            <div
+              key={v.title}
+              className="card-interactive p-6 text-center"
+            >
+              <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-sage-50 to-forest-50 text-sage-600 ring-1 ring-inset ring-sage-200/50">
                 <Icon name={v.icon} className="h-6 w-6" />
               </span>
               <h3 className="mt-4 font-serif text-lg font-semibold text-forest-800">{v.title}</h3>
@@ -92,22 +95,28 @@ export function AboutPage() {
       </section>
 
       {/* Process */}
-      <section className="bg-forest-900 py-16 text-cream sm:py-20">
-        <div className="container-site">
+      <section className="relative overflow-hidden bg-forest-deep py-16 text-cream sm:py-20">
+        <div className="pointer-events-none absolute inset-0 bg-grain bg-grain opacity-30" aria-hidden />
+        <div className="container-site relative">
           <SectionHeading
             eyebrow="How we work"
             title="From selection to your shelf"
             description="A simple, transparent approach — note that we curate and guide; we do not claim to manufacture products ourselves."
             align="center"
-            className="mb-12 [&_h2]:text-cream [&_p]:text-sage-200"
+            className="mb-14 [&_h2]:text-cream [&_p]:text-sage-200"
           />
-          <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {/* Connecting line across the steps (desktop) */}
+            <span className="pointer-events-none absolute left-0 right-0 top-8 hidden h-px bg-gradient-to-r from-transparent via-forest-600/60 to-transparent lg:block" aria-hidden />
             {process.map((step, i) => (
-              <li key={step.title} className="relative rounded-3xl bg-forest-800/60 p-6 ring-1 ring-forest-700/50">
-                <span className="font-serif text-3xl font-semibold text-turmeric-300">
+              <li
+                key={step.title}
+                className="relative rounded-3xl bg-forest-800/50 p-6 ring-1 ring-inset ring-forest-700/50 transition-colors duration-300 hover:bg-forest-800/80"
+              >
+                <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-turmeric-400/15 font-serif text-xl font-semibold text-turmeric-300 ring-1 ring-inset ring-turmeric-400/20">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <h3 className="mt-3 font-serif text-lg font-semibold text-cream">{step.title}</h3>
+                <h3 className="mt-4 font-serif text-lg font-semibold text-cream">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-sage-200">{step.description}</p>
               </li>
             ))}
@@ -125,7 +134,7 @@ export function AboutPage() {
         />
         <div className="grid gap-6 md:grid-cols-2">
           {qualityStandards.map((q) => (
-            <div key={q.title} className="flex gap-4 rounded-3xl border border-beige/70 bg-white p-6 shadow-soft">
+            <div key={q.title} className="flex gap-4 rounded-3xl border border-beige/70 bg-white p-6 shadow-soft transition-all duration-300 ease-smooth hover:-translate-y-1 hover:border-sage-300/70 hover:shadow-card">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-forest-50 text-forest-700">
                 <Icon name={q.icon} className="h-6 w-6" />
               </span>

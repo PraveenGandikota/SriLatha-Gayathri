@@ -3,6 +3,7 @@ import { PageTransition } from '@/components/common/PageTransition'
 import { PageHero } from '@/components/common/PageHero'
 import { CtaSection } from '@/components/common/CtaSection'
 import { DemoContentNotice, WellnessDisclaimer } from '@/components/common/WellnessDisclaimer'
+import { Reveal } from '@/components/common/Reveal'
 import { ArticleCard } from '@/components/articles/ArticleCard'
 import { getAllArticles } from '@/utils/content'
 
@@ -27,8 +28,10 @@ export function HealthTipsPage() {
       <section className="container-site py-12 sm:py-16">
         <DemoContentNotice className="mb-8" />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {articles.map((a) => (
-            <ArticleCard key={a.id} article={a} />
+          {articles.map((a, i) => (
+            <Reveal key={a.id} delay={(i % 3) * 70}>
+              <ArticleCard article={a} />
+            </Reveal>
           ))}
         </div>
         <WellnessDisclaimer className="mt-12" />

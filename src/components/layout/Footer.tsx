@@ -11,8 +11,10 @@ export function Footer() {
   const waUrl = generalWhatsAppUrl()
 
   return (
-    <footer className="mt-auto bg-forest-900 text-sage-100">
-      <div className="container-site grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="relative mt-auto overflow-hidden bg-forest-deep text-sage-100">
+      <div className="pointer-events-none absolute inset-0 bg-grain bg-grain opacity-25" aria-hidden />
+      <div className="pointer-events-none absolute -left-20 top-0 h-64 w-64 rounded-full bg-sage-500/10 blur-3xl" aria-hidden />
+      <div className="container-site relative grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4">
         {/* Brand */}
         <div className="space-y-4">
           <Logo inverted />
@@ -115,7 +117,7 @@ export function Footer() {
       </div>
 
       {/* Disclaimer + copyright */}
-      <div className="border-t border-forest-800">
+      <div className="relative border-t border-forest-800/80">
         <div className="container-site py-6">
           <p className="text-xs leading-relaxed text-sage-300">{siteData.disclaimers.health}</p>
           <div className="mt-4 flex flex-col items-start justify-between gap-2 text-xs text-sage-300 sm:flex-row sm:items-center">

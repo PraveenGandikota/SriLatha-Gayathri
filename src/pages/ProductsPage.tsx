@@ -72,12 +72,15 @@ export function ProductsPage() {
       <section className="container-site py-10 sm:py-14">
         <DemoContentNotice className="mb-6" />
 
-        <ProductFilters
-          filters={filters}
-          onChange={updateFilters}
-          onReset={resetFilters}
-          resultCount={results.length}
-        />
+        {/* Sticky filter surface keeps controls reachable while scrolling */}
+        <div className="sticky top-[4.5rem] z-20 rounded-3xl border border-beige/70 bg-cream/85 p-4 shadow-soft backdrop-blur-md sm:p-5 lg:top-24">
+          <ProductFilters
+            filters={filters}
+            onChange={updateFilters}
+            onReset={resetFilters}
+            resultCount={results.length}
+          />
+        </div>
 
         <div className="mt-8">
           {results.length > 0 ? (
